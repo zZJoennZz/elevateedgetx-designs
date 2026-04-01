@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ElevateEdge Consulting | Strategic Growth & Operational Excellence</title>
+    <!-- Tailwind CSS + Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0A0F14',
+                        'dark-card': '#11161C',
+                        'dark-border': '#1E2A32',
+                        'deep-slate': '#2B516C',
+                        'rich-blue': '#1E65A7',
+                        'muted-teal': '#66B0BE',
+                        'vibrant-teal': '#25B396',
+                        'amber': '#F1A104',
+                        'neon-teal': '#2DD4BF',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'glow-pulse': 'glowPulse 2s ease-in-out infinite',
+                        'float-slow': 'floatSlow 8s ease-in-out infinite',
+                        'border-flow': 'borderFlow 3s linear infinite',
+                        'scan-line': 'scanLine 8s linear infinite',
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        glowPulse: {
+                            '0%, 100%': { textShadow: '0 0 20px rgba(37, 179, 150, 0.3)', boxShadow: '0 0 20px rgba(37, 179, 150, 0.2)' },
+                            '50%': { textShadow: '0 0 40px rgba(37, 179, 150, 0.6)', boxShadow: '0 0 30px rgba(37, 179, 150, 0.4)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) translateX(0px)' },
+                            '33%': { transform: 'translateY(-15px) translateX(10px)' },
+                            '66%': { transform: 'translateY(10px) translateX(-5px)' },
+                        },
+                        borderFlow: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '100%': { backgroundPosition: '200% 50%' },
+                        },
+                        scanLine: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(1000%)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0 },
+                        },
+                    },
+                    backgroundSize: {
+                        '300%': '300%',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            scroll-behavior: smooth; 
+            background: #0A0F14;
+            background-image: 
+                radial-gradient(circle at 25% 0%, rgba(37, 179, 150, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 75% 100%, rgba(30, 101, 167, 0.03) 0%, transparent 50%);
+        }
+        
+        /* Custom neon glow effect */
+        .neon-border {
+            position: relative;
+            border-radius: 1.5rem;
+        }
+        
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, #25B396, #1E65A7, #F1A104, #25B396);
+            background-size: 300% 300%;
+            border-radius: 1.6rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            animation: borderFlow 3s linear infinite;
+        }
+        
+        .neon-border:hover::before {
+            opacity: 1;
+        }
+        
+        /* Grid pattern overlay */
+        .grid-overlay {
+            background-image: 
+                linear-gradient(rgba(37, 179, 150, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37, 179, 150, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Glass card dark */
+        .glass-dark-card {
+            background: rgba(17, 22, 28, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(37, 179, 150, 0.2);
+        }
+        
+        /* Glowing text */
+        .glow-text {
+            text-shadow: 0 0 30px rgba(37, 179, 150, 0.5);
+        }
+        
+        /* Cyber line */
+        .cyber-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #25B396, #F1A104, #25B396, transparent);
+            width: 100%;
+        }
+        
+        /* Scanline effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(to bottom, transparent 50%, rgba(37, 179, 150, 0.03) 50%);
+            background-size: 100% 8px;
+            animation: scanLine 8s linear infinite;
+            z-index: 100;
+        }
+        
+        /* Hover 3D lift */
+        .lift-card {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        .lift-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -15px rgba(37, 179, 150, 0.3);
+        }
+        
+        /* Neon underline */
+        .neon-underline {
+            position: relative;
+        }
+        
+        .neon-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #25B396, #F1A104);
+            transition: width 0.3s ease;
+        }
+        
+        .neon-underline:hover::after {
+            width: 100%;
+        }
+        
+        /* Scrollbar dark */
+        ::-webkit-scrollbar {
+            width: 8px;
+            background: #11161C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #25B396;
+            border-radius: 4px;
+        }
+        
+        /* Text selection */
+        ::selection {
+            background: #25B396;
+            color: #0A0F14;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-200 antialiased bg-dark-bg overflow-x-hidden">
+    
+    <!-- Scanline effect -->
+    <div class="scanline"></div>
+    
+    <!-- Navigation - Dark glass with neon border -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 py-5">
+            <div class="glass-dark-card rounded-2xl px-6 py-3 flex items-center justify-between backdrop-blur-xl">
+                <a href="#" class="flex items-center gap-2 group">
+                    <!-- <div class="w-10 h-10 bg-gradient-to-br from-vibrant-teal to-rich-blue rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-vibrant-teal/20 group-hover:scale-105 transition-transform">
+                        E
+                    </div>
+                    <span class="text-xl font-black tracking-tight bg-gradient-to-r from-white to-vibrant-teal bg-clip-text text-transparent">ElevateEdge</span> -->
+                    <img src="./img/elevate-edge-tx-logo.webp" style="width: 250px;" class="p-2" alt="Elevate Edge TX Logo" />
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#capabilities" class="text-gray-400 hover:text-vibrant-teal text-sm font-medium transition-all duration-300 neon-underline">Capabilities</a>
+                    <a href="#case-study" class="text-gray-400 hover:text-vibrant-teal text-sm font-medium transition-all neon-underline">Case Study</a>
+                    <a href="#about" class="text-gray-400 hover:text-vibrant-teal text-sm font-medium transition-all neon-underline">About</a>
+                    <a href="#contact" class="relative overflow-hidden bg-gradient-to-r from-vibrant-teal to-rich-blue text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg shadow-vibrant-teal/30 hover:shadow-vibrant-teal/50 transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="relative z-10">Get in touch →</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-amber to-vibrant-teal opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </a>
+                </div>
+                <button class="md:hidden text-gray-400" id="menuBtn"><i class="fas fa-bars text-xl"></i></button>
+            </div>
+            <div class="md:hidden hidden glass-dark-card rounded-2xl mt-2 px-6 py-4 backdrop-blur-xl" id="mobileMenu">
+                <div class="flex flex-col gap-3">
+                    <a href="#capabilities" class="text-gray-400 py-2 hover:text-vibrant-teal transition">Capabilities</a>
+                    <a href="#case-study" class="text-gray-400 py-2 hover:text-vibrant-teal transition">Case Study</a>
+                    <a href="#about" class="text-gray-400 py-2 hover:text-vibrant-teal transition">About</a>
+                    <a href="#contact" class="bg-gradient-to-r from-vibrant-teal to-rich-blue text-white text-center px-5 py-2.5 rounded-full mt-2">Get in touch →</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Dark theme with neon accents -->
+    <section class="relative min-h-screen pt-36 pb-24 md:pt-44 overflow-hidden">
+        <!-- Animated grid background -->
+        <div class="absolute inset-0 grid-overlay opacity-30"></div>
+        
+        <!-- Neon orbs -->
+        <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-vibrant-teal/10 rounded-full blur-[100px] animate-float-slow"></div>
+        <div class="absolute bottom-20 left-0 w-[400px] h-[400px] bg-rich-blue/10 rounded-full blur-[100px] animate-float-slow" style="animation-delay: -4s;"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 md:px-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 bg-vibrant-teal/10 backdrop-blur-sm px-4 py-2 rounded-full mb-8 border border-vibrant-teal/30">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vibrant-teal opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-vibrant-teal"></span>
+                        </span>
+                        <span class="text-xs font-semibold text-vibrant-teal tracking-wide">STRATEGY-FOCUSED · EXECUTION-DRIVEN</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tight">
+                        <span class="text-white">Growth isn't a</span><br>
+                        <span class="bg-gradient-to-r from-vibrant-teal via-amber to-vibrant-teal bg-clip-text text-transparent animate-glow-pulse">guessing game.</span><br>
+                        <span class="text-white">it's a <span class="text-vibrant-teal">system.</span></span>
+                    </h1>
+                    <p class="text-gray-400 text-lg mt-6 leading-relaxed max-w-md">
+                        We help business owners and leadership teams align strategy, operations, and execution—so growth becomes intentional, not accidental.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-10">
+                        <a href="#contact" class="group relative bg-gradient-to-r from-vibrant-teal to-rich-blue text-white px-8 py-4 rounded-full font-semibold shadow-lg shadow-vibrant-teal/30 hover:shadow-vibrant-teal/50 transition-all duration-300 overflow-hidden">
+                            <span class="relative z-10 flex items-center gap-2">Start the conversation <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i></span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-amber to-vibrant-teal opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </a>
+                        <a href="#capabilities" class="border border-vibrant-teal/40 text-vibrant-teal px-8 py-4 rounded-full font-medium hover:bg-vibrant-teal/10 hover:border-vibrant-teal transition-all duration-300">Explore work →</a>
+                    </div>
+                    
+                    <!-- Stats with neon accents -->
+                    <div class="flex gap-8 mt-12 pt-8 border-t border-vibrant-teal/20">
+                        <div><div class="text-3xl font-black text-vibrant-teal glow-text">150+</div><div class="text-xs text-gray-500">companies scaled</div></div>
+                        <div><div class="text-3xl font-black text-vibrant-teal glow-text">$2B+</div><div class="text-xs text-gray-500">value created</div></div>
+                        <div><div class="text-3xl font-black text-vibrant-teal glow-text">98%</div><div class="text-xs text-gray-500">retention</div></div>
+                    </div>
+                </div>
+                
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-vibrant-teal/30 to-rich-blue/30 rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-500"></div>
+                    <div class="relative rounded-2xl overflow-hidden border border-vibrant-teal/30 shadow-2xl">
+                        <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
+                             alt="Leadership team collaboration" 
+                             class="w-full object-cover h-[500px] object-center grayscale-[0.3] hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Floating neon badge -->
+                    <div class="absolute -bottom-6 -left-6 glass-dark-card rounded-xl p-4 shadow-xl backdrop-blur-xl border border-vibrant-teal/30 hidden md:block">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-vibrant-teal/20 rounded-full flex items-center justify-center"><i class="fas fa-chart-line text-vibrant-teal"></i></div>
+                            <div><div class="text-sm font-bold text-white">Operational Excellence</div><div class="text-xs text-gray-400">Proven frameworks</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cyber line separator -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <div class="cyber-line"></div>
+        </div>
+    </section>
+
+    <!-- Capabilities - Dark cards with neon borders -->
+    <section id="capabilities" class="py-28 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="text-center mb-16">
+                <span class="text-vibrant-teal font-mono text-xs tracking-wider bg-vibrant-teal/10 px-4 py-1.5 rounded-full border border-vibrant-teal/30">CAPABILITIES</span>
+                <h2 class="text-4xl md:text-5xl font-black mt-5">
+                    <span class="text-white">Three pillars.</span> 
+                    <span class="text-vibrant-teal">One system.</span>
+                </h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">We build the operational foundation that turns potential into measurable success.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="neon-border lift-card">
+                    <div class="bg-dark-card rounded-2xl p-8 h-full border border-dark-border hover:border-vibrant-teal/50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-vibrant-teal/10 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-3xl text-vibrant-teal"></i>
+                        </div>
+                        <div class="text-5xl font-black text-vibrant-teal/20 mb-2">01</div>
+                        <h3 class="text-2xl font-bold text-white mt-2">Strategic Consulting</h3>
+                        <p class="text-gray-400 mt-3 leading-relaxed">Operational excellence, leadership development, and strategic planning that drives performance.</p>
+                        <a href="https://elevateedgetx.com/capabilities/" class="inline-flex items-center gap-2 mt-6 text-vibrant-teal font-medium group">
+                            <span>Learn more</span>
+                            <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="neon-border lift-card">
+                    <div class="bg-dark-card rounded-2xl p-8 h-full border border-dark-border hover:border-vibrant-teal/50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-rich-blue/10 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-3xl text-rich-blue"></i>
+                        </div>
+                        <div class="text-5xl font-black text-rich-blue/20 mb-2">02</div>
+                        <h3 class="text-2xl font-bold text-white mt-2">Scaling Support</h3>
+                        <p class="text-gray-400 mt-3 leading-relaxed">Scalability assessments, process automation, and performance tracking for growth.</p>
+                        <a href="https://elevateedgetx.com/capabilities/" class="inline-flex items-center gap-2 mt-6 text-vibrant-teal font-medium group">
+                            <span>Learn more</span>
+                            <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="neon-border lift-card">
+                    <div class="bg-dark-card rounded-2xl p-8 h-full border border-dark-border hover:border-vibrant-teal/50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-amber/10 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-3xl text-amber"></i>
+                        </div>
+                        <div class="text-5xl font-black text-amber/20 mb-2">03</div>
+                        <h3 class="text-2xl font-bold text-white mt-2">Investor Readiness</h3>
+                        <p class="text-gray-400 mt-3 leading-relaxed">Fundraising strategy, pitch optimization, and market analysis to attract capital.</p>
+                        <a href="https://elevateedgetx.com/capabilities/" class="inline-flex items-center gap-2 mt-6 text-vibrant-teal font-medium group">
+                            <span>Learn more</span>
+                            <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study - Dark immersive with neon overlay -->
+    <section id="case-study" class="relative py-28 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.pexels.com/photos/7640820/pexels-photo-7640820.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&dpr=2" 
+                 alt="Case study background" 
+                 class="w-full h-full object-cover brightness-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-bg via-dark-bg/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-vibrant-teal/5"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 md:px-10">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-amber/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm mb-6 border border-amber/30">
+                    <i class="fas fa-star text-amber text-xs"></i>
+                    <span class="text-amber font-semibold">FEATURED CASE STUDY</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-white leading-tight">Aligning Leadership & Strategy for Scalable Growth</h2>
+                <p class="text-gray-300 text-lg mt-5 leading-relaxed">A private equity firm needed to align business functions and structure roles for scale. We provided hands-on advisory that streamlined decision-making and brought clarity to their internal structure.</p>
+                <div class="flex gap-8 mt-8">
+                    <div><div class="text-2xl font-bold text-amber">✓ Executive placement</div></div>
+                    <div><div class="text-2xl font-bold text-amber">✓ Streamlined ops</div></div>
+                </div>
+                <a href="https://elevateedgetx.com/case-study/" class="inline-flex items-center gap-2 mt-8 text-amber font-semibold border-b-2 border-amber pb-1 hover:gap-3 transition-all group">
+                    Read full case study <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Dark theme with glowing quote -->
+    <section id="about" class="py-28 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-vibrant-teal font-mono text-xs tracking-wider bg-vibrant-teal/10 px-4 py-1.5 rounded-full border border-vibrant-teal/30">ABOUT US</span>
+                    <h2 class="text-4xl md:text-5xl font-black mt-5 leading-tight">
+                        <span class="text-white">We don't believe in</span><br>
+                        <span class="text-vibrant-teal">surface-level strategy.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mt-6 leading-relaxed">We go deep—into your leadership model, operational gaps, and performance blind spots—to design a business that's built to scale.</p>
+                    <div class="space-y-3 mt-8">
+                        <div class="flex items-center gap-3 group"><div class="w-6 h-6 bg-vibrant-teal/20 rounded-full flex items-center justify-center group-hover:scale-110 transition"><i class="fas fa-check text-xs text-vibrant-teal"></i></div><span class="text-gray-300">Growth-ready consulting, not just reports</span></div>
+                        <div class="flex items-center gap-3 group"><div class="w-6 h-6 bg-vibrant-teal/20 rounded-full flex items-center justify-center group-hover:scale-110 transition"><i class="fas fa-check text-xs text-vibrant-teal"></i></div><span class="text-gray-300">High-touch partnership with leadership teams</span></div>
+                        <div class="flex items-center gap-3 group"><div class="w-6 h-6 bg-vibrant-teal/20 rounded-full flex items-center justify-center group-hover:scale-110 transition"><i class="fas fa-check text-xs text-vibrant-teal"></i></div><span class="text-gray-300">25+ years of executive experience</span></div>
+                    </div>
+                    <a href="https://elevateedgetx.com/about-us/" class="inline-flex items-center gap-2 mt-8 text-vibrant-teal font-semibold group">
+                        Learn about Bravis <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+                
+                <div class="glass-dark-card rounded-3xl p-8 border border-vibrant-teal/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-vibrant-teal/10 rounded-full blur-2xl"></div>
+                    <i class="fas fa-quote-left text-4xl text-vibrant-teal/30 mb-4 block"></i>
+                    <p class="text-xl text-gray-200 leading-relaxed font-medium">For almost 10 years, I've valued Bravis' discernment, vision and focus. He doesn't just design high-level plans; he builds the operational frameworks that remove constraints and unlock value.</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-vibrant-teal to-rich-blue rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-vibrant-teal/30">B</div>
+                        <div><div class="font-bold text-white">Blake White</div><div class="text-sm text-gray-400">President & CFO, Pureous Products</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA - Dark with neon gradient -->
+    <section id="contact" class="py-28 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-dark-bg via-rich-blue/5 to-dark-bg"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-vibrant-teal/5 rounded-full blur-[120px]"></div>
+        
+        <div class="relative max-w-5xl mx-auto px-6 md:px-10 text-center">
+            <span class="text-amber font-mono text-xs tracking-wider bg-amber/10 backdrop-blur-sm px-4 py-1.5 rounded-full border border-amber/30">START THE CONVERSATION</span>
+            <h2 class="text-4xl md:text-6xl font-black text-white mt-6">Let's talk strategy.</h2>
+            <p class="text-gray-400 text-xl mt-4 max-w-2xl mx-auto">Whether you're scaling operations, preparing for a transition, or navigating complex growth—we're ready to dig in and help.</p>
+            
+            <div class="grid md:grid-cols-3 gap-6 mt-16">
+                <div class="glass-dark-card rounded-2xl p-6 backdrop-blur-xl border border-vibrant-teal/20 hover:border-vibrant-teal/50 transition-all duration-300">
+                    <div class="text-3xl font-black text-vibrant-teal mb-3">01</div>
+                    <h4 class="text-white font-bold text-lg">Discovery Call</h4>
+                    <p class="text-gray-400 text-sm">Understand your goals and challenges</p>
+                </div>
+                <div class="glass-dark-card rounded-2xl p-6 backdrop-blur-xl border border-vibrant-teal/20 hover:border-vibrant-teal/50 transition-all duration-300">
+                    <div class="text-3xl font-black text-vibrant-teal mb-3">02</div>
+                    <h4 class="text-white font-bold text-lg">Strategy Snapshot</h4>
+                    <p class="text-gray-400 text-sm">Identify optimization opportunities</p>
+                </div>
+                <div class="glass-dark-card rounded-2xl p-6 backdrop-blur-xl border border-vibrant-teal/20 hover:border-vibrant-teal/50 transition-all duration-300">
+                    <div class="text-3xl font-black text-vibrant-teal mb-3">03</div>
+                    <h4 class="text-white font-bold text-lg">Engagement Planning</h4>
+                    <p class="text-gray-400 text-sm">Outline a results-driven path forward</p>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <a href="https://elevateedgetx.com/contact-us/" class="group relative inline-flex items-center gap-3 bg-gradient-to-r from-vibrant-teal to-rich-blue text-white px-10 py-5 rounded-full text-lg font-bold shadow-lg shadow-vibrant-teal/30 hover:shadow-vibrant-teal/50 transition-all duration-300 overflow-hidden">
+                    <span class="relative z-10">Schedule your strategy call</span>
+                    <i class="fas fa-arrow-right relative z-10 group-hover:translate-x-1 transition"></i>
+                    <div class="absolute inset-0 bg-gradient-to-r from-amber to-vibrant-teal opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Dark theme -->
+    <footer class="bg-dark-card border-t border-vibrant-teal/20 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <!-- <div class="w-10 h-10 bg-gradient-to-br from-vibrant-teal to-rich-blue rounded-xl flex items-center justify-center text-white font-bold">E</div>
+                        <span class="text-xl font-bold text-white">ElevateEdge</span> -->
+                        <img src="./img/elevate-edge-tx-logo-white.webp" style="width: 250px;" class="p-2" alt="Elevate Edge TX Logo" />
+                    </div>
+                    <p class="text-gray-500 text-sm max-w-md">Strategy-focused. Execution-driven. Built for real business.</p>
+                    <p class="text-gray-600 text-xs mt-6">© 2026 ElevateEdge Consulting. All rights reserved.</p>
+                </div>
+                <div><h4 class="font-semibold text-vibrant-teal mb-4">Explore</h4><ul class="space-y-2 text-gray-400 text-sm"><li><a href="https://elevateedgetx.com/capabilities/" class="hover:text-vibrant-teal transition">Capabilities</a></li><li><a href="https://elevateedgetx.com/case-study/" class="hover:text-vibrant-teal transition">Case Study</a></li><li><a href="https://elevateedgetx.com/about-us/" class="hover:text-vibrant-teal transition">About Us</a></li></ul></div>
+                <div><h4 class="font-semibold text-vibrant-teal mb-4">Connect</h4><ul class="space-y-2 text-gray-400 text-sm"><li><i class="fas fa-envelope mr-2"></i> hello@elevateedgetx.com</li><li><i class="fab fa-linkedin mr-2"></i> LinkedIn</li></ul></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if(menuBtn && mobileMenu) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === "#" || targetId === "") return;
+                const target = document.querySelector(targetId);
+                if(target) { e.preventDefault(); mobileMenu?.classList.add('hidden'); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) nav.classList.add('backdrop-blur-xl');
+            else nav.classList.remove('backdrop-blur-xl');
+        });
+        
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.neon-border, .glass-dark-card, .lift-card');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.style.opacity = '1';
+                else entry.target.style.opacity = '0';
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => { el.style.opacity = '0'; el.style.transition = 'opacity 0.6s ease'; revealObserver.observe(el); });
+        
+        // Trigger initial reveals
+        setTimeout(() => {
+            revealElements.forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight) el.style.opacity = '1'; });
+        }, 100);
+    </script>
+</body>
+</html>

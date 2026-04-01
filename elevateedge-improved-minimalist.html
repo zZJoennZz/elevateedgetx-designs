@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElevateEdge Consulting | Strategic Growth & Operational Excellence</title>
+    <!-- Tailwind CSS + Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-slate': '#2B516C',
+                        'rich-blue': '#1E65A7',
+                        'muted-teal': '#66B0BE',
+                        'vibrant-teal': '#25B396',
+                        'amber': '#F1A104',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { scroll-behavior: smooth; }
+        .bg-grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(37, 179, 150, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12); }
+    </style>
+</head>
+<body class="font-sans text-deep-slate antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-deep-slate/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <img src="./img/elevate-edge-tx-logo.webp" style="width: 250px;" class="p-2" alt="Elevate Edge TX Logo" />
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#capabilities" class="text-deep-slate/80 hover:text-vibrant-teal font-medium transition-colors">Capabilities</a>
+                <a href="#case-study" class="text-deep-slate/80 hover:text-vibrant-teal font-medium transition-colors">Case Study</a>
+                <a href="#about" class="text-deep-slate/80 hover:text-vibrant-teal font-medium transition-colors">About Us</a>
+                <a href="#contact" class="bg-gradient-to-r from-rich-blue to-vibrant-teal text-white px-5 py-2.5 rounded-full font-semibold text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">Get in touch →</a>
+            </div>
+            <button class="md:hidden text-deep-slate focus:outline-none" id="menuBtn">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        <div class="md:hidden hidden bg-white/95 backdrop-blur-md border-b border-deep-slate/10 px-6 pb-5" id="mobileMenu">
+            <div class="flex flex-col gap-4 mt-2">
+                <a href="#capabilities" class="text-deep-slate font-medium py-2 hover:text-vibrant-teal">Capabilities</a>
+                <a href="#case-study" class="text-deep-slate font-medium py-2 hover:text-vibrant-teal">Case Study</a>
+                <a href="#about" class="text-deep-slate font-medium py-2 hover:text-vibrant-teal">About Us</a>
+                <a href="#contact" class="bg-gradient-to-r from-rich-blue to-vibrant-teal text-white text-center px-5 py-2.5 rounded-full font-semibold mt-2">Get in touch →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-36 pb-24 md:pt-44 md:pb-32 overflow-hidden bg-gradient-to-br from-white via-[#F8FAFE] to-white">
+        <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-6 md:px-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 bg-vibrant-teal/10 px-4 py-2 rounded-full mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vibrant-teal opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-vibrant-teal"></span>
+                        </span>
+                        <span class="text-sm font-semibold text-vibrant-teal">Strategy-focused. Execution-driven.</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-deep-slate">
+                        Growth isn't a guessing game—<span class="bg-gradient-to-r from-rich-blue to-vibrant-teal bg-clip-text text-transparent">it's a system.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mt-6 leading-relaxed max-w-lg">
+                        We help business owners and leadership teams align strategy, operations, and execution—so growth becomes intentional, not accidental.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <a href="#contact" class="bg-gradient-to-r from-rich-blue to-vibrant-teal text-white px-7 py-3.5 rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">Start the conversation →</a>
+                        <a href="#capabilities" class="border-2 border-deep-slate/30 text-deep-slate px-7 py-3.5 rounded-full font-semibold hover:bg-deep-slate hover:text-white transition-all">Explore capabilities</a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-muted-teal/20 to-vibrant-teal/20 rounded-2xl blur-xl"></div>
+                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
+                         alt="Leadership team collaboration" 
+                         class="relative rounded-2xl shadow-2xl w-full object-cover h-[450px] object-center">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section - Overview with link to full page -->
+    <section id="capabilities" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-vibrant-teal font-semibold tracking-wide text-sm bg-vibrant-teal/10 px-4 py-1.5 rounded-full">What we do</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-4 text-deep-slate">Unlock Growth with Strategic Consulting, Scalable Systems, and Investor Readiness</h2>
+                <p class="text-gray-500 mt-4 text-lg">We help growth-minded companies build the operational foundation to scale with confidence.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50/80 rounded-2xl p-8 border border-gray-100 hover-lift transition-all">
+                    <div class="w-14 h-14 bg-rich-blue/10 rounded-xl flex items-center justify-center mb-5"><i class="fas fa-chart-line text-2xl text-rich-blue"></i></div>
+                    <h3 class="text-xl font-bold text-deep-slate">Strategic Consulting</h3>
+                    <p class="text-gray-600 mt-2">Operational excellence, leadership development, strategic planning, and change management to drive performance.</p>
+                    <a href="https://elevateedgetx.com/capabilities/" class="inline-flex items-center gap-2 mt-4 text-vibrant-teal font-medium hover:gap-3 transition-all">Learn more <i class="fas fa-arrow-right text-sm"></i></a>
+                </div>
+                <div class="bg-gray-50/80 rounded-2xl p-8 border border-gray-100 hover-lift transition-all">
+                    <div class="w-14 h-14 bg-muted-teal/10 rounded-xl flex items-center justify-center mb-5"><i class="fas fa-chart-line text-2xl text-muted-teal"></i></div>
+                    <h3 class="text-xl font-bold text-deep-slate">Scaling Support</h3>
+                    <p class="text-gray-600 mt-2">Scalability assessments, process automation, performance tracking, and exit planning to prepare for growth.</p>
+                    <a href="https://elevateedgetx.com/capabilities/" class="inline-flex items-center gap-2 mt-4 text-vibrant-teal font-medium hover:gap-3 transition-all">Learn more <i class="fas fa-arrow-right text-sm"></i></a>
+                </div>
+                <div class="bg-gray-50/80 rounded-2xl p-8 border border-gray-100 hover-lift transition-all">
+                    <div class="w-14 h-14 bg-amber/10 rounded-xl flex items-center justify-center mb-5"><i class="fas fa-chart-line text-2xl text-amber"></i></div>
+                    <h3 class="text-xl font-bold text-deep-slate">Investor Readiness</h3>
+                    <p class="text-gray-600 mt-2">Fundraising strategy, pitch deck optimization, investor outreach, and market analysis to attract strategic capital.</p>
+                    <a href="https://elevateedgetx.com/capabilities/" class="inline-flex items-center gap-2 mt-4 text-vibrant-teal font-medium hover:gap-3 transition-all">Learn more <i class="fas fa-arrow-right text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Teaser - Preview with link to full case study page -->
+    <section id="case-study" class="py-24 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-vibrant-teal font-semibold text-sm bg-vibrant-teal/10 px-4 py-1.5 rounded-full">Real results. Real clients.</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-4 text-deep-slate">See how we deliver strategic growth</h2>
+                <p class="text-gray-500 mt-4">From leadership alignment to operational clarity—real outcomes from real partnerships.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="inline-block bg-amber/10 text-amber font-semibold px-4 py-1.5 rounded-full text-sm mb-5">✦ Featured Case Study</div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-deep-slate">Aligning Leadership & Strategy for Scalable Growth</h3>
+                    <p class="text-gray-600 mt-4">A private equity firm needed to align business functions, structure roles for scale, and onboard a new President of Acquisitions. We provided hands-on advisory to streamline decision-making and bring clarity to their internal structure.</p>
+                    <div class="mt-6 flex gap-6 flex-wrap">
+                        <div><span class="text-2xl font-black text-vibrant-teal">✓</span><span class="ml-2 text-gray-700">Executive placement</span></div>
+                        <div><span class="text-2xl font-black text-vibrant-teal">✓</span><span class="ml-2 text-gray-700">Streamlined operations</span></div>
+                        <div><span class="text-2xl font-black text-vibrant-teal">✓</span><span class="ml-2 text-gray-700">Growth-ready structure</span></div>
+                    </div>
+                    <a href="https://elevateedgetx.com/case-study/" class="inline-flex items-center gap-2 mt-8 text-rich-blue font-semibold border-b-2 border-vibrant-teal hover:gap-3 transition-all">Read full case study →</a>
+                </div>
+                <div class="order-1 lg:order-2 relative group">
+                    <div class="absolute -inset-2 bg-gradient-to-tr from-muted-teal/20 to-vibrant-teal/20 rounded-2xl blur-xl opacity-60"></div>
+                    <img src="https://images.pexels.com/photos/7640820/pexels-photo-7640820.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
+                         alt="Leadership meeting" 
+                         class="relative rounded-2xl shadow-2xl w-full h-[400px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Teaser - Preview with link to full about page -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -top-6 -left-6 w-28 h-28 bg-amber/20 rounded-full blur-2xl"></div>
+                    <img src="https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
+                         alt="Founder Bravis Brown" 
+                         class="relative rounded-2xl shadow-xl w-full object-cover h-[450px]">
+                </div>
+                <div>
+                    <span class="text-vibrant-teal font-semibold text-sm bg-vibrant-teal/10 px-4 py-1.5 rounded-full">About ElevateEdge</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-4 text-deep-slate">We don't believe in surface-level strategy.</h2>
+                    <p class="text-gray-600 mt-5 leading-relaxed">We go deep—into your leadership model, operational gaps, and performance blind spots—to design a business that's built to scale. Our goal is to turn your potential into a repeatable, measurable success engine.</p>
+                    <p class="text-gray-600 mt-4">Founder <strong class="text-rich-blue">Bravis Brown</strong> brings over 25 years of executive experience in operations, finance, and growth strategy, helping companies in manufacturing, oil & gas, private equity, and service sectors navigate major transformations.</p>
+                    <div class="flex gap-6 mt-6">
+                        <div><i class="fas fa-check-circle text-vibrant-teal"></i> <span class="ml-2">Growth-ready consulting</span></div>
+                        <div><i class="fas fa-check-circle text-vibrant-teal"></i> <span class="ml-2">High-touch partnership</span></div>
+                    </div>
+                    <a href="https://elevateedgetx.com/about-us/" class="inline-flex items-center gap-2 mt-6 text-rich-blue font-semibold border-b-2 border-vibrant-teal hover:gap-3 transition-all">Learn more about our story →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonial -->
+    <section class="py-20 bg-deep-slate/5">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <i class="fas fa-quote-left text-4xl text-vibrant-teal/40 mb-6"></i>
+            <p class="text-xl md:text-2xl text-deep-slate font-medium leading-relaxed">For almost 10 years now, I have valued Bravis' discernment, vision and focus in business. He doesn't just design high-level plans; he builds the operational frameworks that remove constraints and unlock value.</p>
+            <div class="mt-6">
+                <p class="font-bold text-deep-slate">Blake White</p>
+                <p class="text-gray-500 text-sm">President and CFO, Pureous Products, LLC</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section - Preview with link to contact page -->
+    <section id="contact" class="py-24 bg-deep-slate relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.pexels.com/photos/3184416/pexels-photo-3184416.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')] bg-cover bg-center opacity-10"></div>
+        <div class="relative max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white">Let's talk strategy</h2>
+            <p class="text-white/80 text-lg mt-4 max-w-2xl mx-auto">Whether you're scaling operations, preparing for a transition, or navigating complex growth, we're ready to dig in and help. Every engagement starts with a conversation.</p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="https://elevateedgetx.com/contact-us/" class="bg-amber text-deep-slate font-bold px-8 py-4 rounded-full shadow-xl hover:bg-white transition-all duration-300">Schedule your strategy call →</a>
+                <a href="https://elevateedgetx.com/contact-us/" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-deep-slate transition-all">Contact our team</a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 mt-12 text-left">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4"><span class="text-amber font-bold text-xl block mb-1">01</span><p class="text-white text-sm">Discovery Call — understand your goals and challenges</p></div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4"><span class="text-amber font-bold text-xl block mb-1">02</span><p class="text-white text-sm">Strategy Snapshot — identify optimization opportunities</p></div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4"><span class="text-amber font-bold text-xl block mb-1">03</span><p class="text-white text-sm">Engagement Planning — outline a results-driven path forward</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-slate text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="./img/elevate-edge-tx-logo-white.webp" style="width: 250px;" class="p-2" alt="Elevate Edge TX Logo" />
+                    </div>
+                    <p class="text-white/60 text-sm">Strategy-focused. Execution-driven. Built for real business.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-vibrant-teal mb-4">Explore</h4>
+                    <ul class="space-y-2 text-white/60">
+                        <li><a href="https://elevateedgetx.com/capabilities/" class="hover:text-white transition">Capabilities</a></li>
+                        <li><a href="https://elevateedgetx.com/case-study/" class="hover:text-white transition">Case Study</a></li>
+                        <li><a href="https://elevateedgetx.com/about-us/" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="https://elevateedgetx.com/contact-us/" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-vibrant-teal mb-4">Industries</h4>
+                    <ul class="space-y-2 text-white/60">
+                        <li>Manufacturing</li>
+                        <li>Oil & Gas</li>
+                        <li>Private Equity</li>
+                        <li>Service Sectors</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-vibrant-teal mb-4">Connect</h4>
+                    <ul class="space-y-2 text-white/60">
+                        <li><i class="fas fa-envelope mr-2"></i> hello@elevateedgetx.com</li>
+                        <li><i class="fab fa-linkedin mr-2"></i> LinkedIn</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-12 pt-6 text-center text-white/40 text-sm">
+                © 2026 ElevateEdge Consulting. All rights reserved. Growth isn't a guessing game—it's a system.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if(menuBtn && mobileMenu) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === "#" || targetId === "") return;
+                const target = document.querySelector(targetId);
+                if(target) { 
+                    e.preventDefault(); 
+                    mobileMenu?.classList.add('hidden'); 
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' }); 
+                }
+            });
+        });
+        
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 20) nav.classList.add('shadow-md', 'bg-white/95');
+            else nav.classList.remove('shadow-md');
+        });
+    </script>
+</body>
+</html>
